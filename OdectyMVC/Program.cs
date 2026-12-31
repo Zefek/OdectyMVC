@@ -159,7 +159,7 @@ builder.Services.AddSwaggerGen();
 
 
 var app = builder.Build();
-app.UseMiddleware<RequestLogMiddleware>();
+app.UseSerilogRequestLogging();
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
