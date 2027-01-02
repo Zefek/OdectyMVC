@@ -86,6 +86,11 @@ builder.Services.AddHttpClient<IGarageGateway, GarageGateway>(c =>
     c.BaseAddress = new Uri(odectyStatBaseUrl);
 });
 
+builder.Services.AddHttpClient<IIdentityGateway, IdentityGateway>(c =>
+{
+    c.BaseAddress = new Uri(odectyStatBaseUrl);
+});
+
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
